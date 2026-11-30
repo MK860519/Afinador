@@ -1,0 +1,20 @@
+name: Verificar pacote da plataforma
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar integridade do ZIP
+        run: unzip -t violao-descomplicado-plataforma.zip
+
+      - name: Listar arquivos do pacote
+        run: unzip -Z1 violao-descomplicado-plataforma.zip
