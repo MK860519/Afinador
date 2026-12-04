@@ -45,7 +45,7 @@ jobs:
       - name: Preparar arquivos do site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: /tmp/violao/projeto
+          path: /tmp/violao/projeto/
                
       - name: Publicar site
         uses: actions/deploy-pages@v4
