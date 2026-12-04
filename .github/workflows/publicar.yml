@@ -7,7 +7,7 @@ on:
       - main
     paths:
       - 'Violão Descomplicado plataforma.zip'
-      - '..github/workflows/publicar.yml'
+      - '.github/workflows/publicar.yml'
   workflow_dispatch:
 
 permissions:
