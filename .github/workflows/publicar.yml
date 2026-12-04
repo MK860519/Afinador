@@ -6,8 +6,8 @@ on:
     branches:
       - main
     paths:
-      - 'violao-descomplicado-versao-consolidada-final.zip'
-      - '.github/workflows/publicar.yml'
+      - 'Violão Descomplicado plataforma.zip'
+      - '.github/workflows/Publicar.yml'
   workflow_dispatch:
 
 permissions:
@@ -32,8 +32,7 @@ jobs:
       - name: Extrair projeto
         run: |
           mkdir -p /tmp/violao
-          unzip -q violao-descomplicado-versao-consolidada-final.zip -d /tmp/violao
-
+          unzip -q "Violão Descomplicado plataforma.zip" -d /tmp/violao
       - name: Preparar publicação
         uses: actions/configure-pages@v5
 
