@@ -1,20 +1,39 @@
-name: Verificar pacote da plataforma
+
+name: Publicar Violão Descomplicado
 
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  verificar:
+  publicar:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
 
-      - name: Verificar integridade do ZIP
-        run: unzip -t "Violão Descomplicado plataforma.zip"
+      - name: Extrair plataforma
+        run: |
+          mkdir -p public
+          unzip -q "Violão Descomplicado plataforma.zip" -d /tmp/violao
+          cp -a /tmp/violao/projeto/. public/
 
-      - name: Listar arquivos do pacote
-        run: unzip -Z1 "Violão Descomplicado plataforma.zip"
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar publicacao
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Publicar plataforma
+        id: deployment
+        uses: actions/deploy-pages@v4
