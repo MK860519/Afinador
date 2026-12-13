@@ -1,4 +1,3 @@
-
 name: Publicar Violão Descomplicado
 
 on:
@@ -6,8 +5,8 @@ on:
     branches:
       - main
     paths:
-      - 'Violão Descomplicado plataforma.zip'
-      - '.github/workflows/publicar.yml'
+      - 'Violao-Descomplicado-atualizado.zip'
+      - '.github/workflows/Publicar.yml'
   workflow_dispatch:
 
 permissions:
@@ -24,28 +23,46 @@ jobs:
     environment:
       name: github-pages
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
 
-      - name: Extrair projeto
+      - name: Extrair pacote atualizado
         run: |
           mkdir -p /tmp/violao
-          unzip -q "Violão Descomplicado plataforma.zip" -d /tmp/violao
-      - name: Preparar publicação
-        uses: actions/configure-pages@v5
-
-      
-      - name: Conferir arquivos extraídos
-        run: |
-          echo "Conteúdo extraído:"
-          find /tmp/violao -maxdepth 4 -type f
+          unzip -q "Violao-Descomplicado-atualizado.zip" -d /tmp/violao
 
       - name: Preparar arquivos do site
+        run: |
+          mkdir -p public
+
+          if [ -f /tmp/violao/projeto/index.html ]; then
+            cp -a /tmp/violao/projeto/. public/
+          elif [ -f /tmp/violao/index.html ]; then
+            cp -a /tmp/violao/. public/
+          else
+            echo "ERRO: não encontrei index.html na raiz do pacote nem dentro de projeto/."
+            echo "Arquivos encontrados:"
+            find /tmp/violao -maxdepth 4 -type f
+            exit 1
+          fi
+
+          test -f public/index.html
+          test -f public/aluno/cadastro.html
+          test -f public/aluno/login.html
+
+          echo "Arquivos principais e de cadastro encontrados:"
+          ls -l public/index.html public/aluno/cadastro.html public/aluno/login.html
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar arquivos do site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: /tmp/violao/projeto/
-               
+          path: public
+
       - name: Publicar site
+        id: deployment
         uses: actions/deploy-pages@v4
