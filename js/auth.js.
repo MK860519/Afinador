@@ -1,0 +1,40 @@
+async function cadastrarAluno(nome, email, senha) {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password: senha,
+    options: {
+      data: {
+        nome: nome
+      }
+    }
+  });
+
+  if (error) throw error;
+
+  return data;
+}
+
+async function entrarAluno(email, senha) {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password: senha
+  });
+
+  if (error) throw error;
+
+  return data;
+}
+
+async function sairAluno() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) throw error;
+}
+
+async function verificarAluno() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  if (error) throw error;
+
+  return data.user;
+}
