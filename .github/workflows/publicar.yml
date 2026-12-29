@@ -10,7 +10,7 @@ on:
       - 'aluno/**'
       - 'js/**'
       - 'css/**'
-      - '.github/workflows/**'
+      - '.github/workflows/Publicar.yml'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +32,22 @@ jobs:
       - name: Baixar repositório
         uses: actions/checkout@v4
 
+      - name: Conferir arquivos do cadastro
+        run: |
+          echo "Conferindo arquivos na raiz:"
+          pwd
+          ls -la
+          ls -la js
+          ls -la aluno
+          ls -la css
+
+          test -f js/auth.js
+          test -f js/supabase-config.js
+          test -f aluno/conta.html
+          test -f css/conta.css
+
+          echo "Arquivos do cadastro encontrados."
+
       - name: Extrair pacote atualizado
         run: |
           mkdir -p /tmp/violao
@@ -52,27 +68,15 @@ jobs:
 
           mkdir -p public/aluno public/js public/css
 
-          for arquivo in aluno/conta.html js/supabase-config.js js/auth.js css/conta.css; do
-            destino="public/$arquivo"
-
-            if [ -f "$arquivo" ]; then
-              cp "$arquivo" "$destino"
-            elif [ -f "$destino" ]; then
-              echo "Arquivo já presente: $destino"
-            elif [ -f "/tmp/violao/projeto/$arquivo" ]; then
-              cp "/tmp/violao/projeto/$arquivo" "$destino"
-            elif [ -f "/tmp/violao/$arquivo" ]; then
-              cp "/tmp/violao/$arquivo" "$destino"
-            else
-              echo "ERRO: arquivo não encontrado: $arquivo"
-              exit 1
-            fi
-          done
+          cp aluno/conta.html public/aluno/
+          cp js/auth.js public/js/
+          cp js/supabase-config.js public/js/
+          cp css/conta.css public/css/
 
           test -f public/index.html
           test -f public/aluno/conta.html
-          test -f public/js/supabase-config.js
           test -f public/js/auth.js
+          test -f public/js/supabase-config.js
           test -f public/css/conta.css
 
           echo "Todos os arquivos foram preparados."
